@@ -22,7 +22,7 @@ Other useful parameters to qemu include:
 * `-d guest_errors` to see debug prints for access to unimplemented registers
 * `-global bcm2835_fb.xres=1024 -global bcm2835_fb.yres=768` to change the initial framebuffer resolution
 
-If you're running QEMU on Windows, don't forget to set SDL_STDIO_REDIRECT=0 in your environment, or it will silently write to stdout.txt and stderr.txt instead of sending anything useful to the console.
+If you're running QEMU on Windows, don't forget to set `SDL_STDIO_REDIRECT=0` in your environment, or it will silently write to `stdout.txt` and `stderr.txt` instead of sending anything useful to the console.
 
 ## Kernel debugger
 
@@ -32,15 +32,15 @@ After [enabling the debug stub using bcdedit](http://ms-iot.github.io/content/en
 
 * The USB controller emulation is incomplete and does not work with the Windows driver. Consequently, there is no keyboard / mouse / network.
 * Boot times are very high (10s of minutes until the display comes up). The main culprits are:
- * It is necessary to emulate all four cores (-smp 4), or UEFI refuses to boot. QEMU emulates these cores on a single thread.
+ * It is necessary to emulate all four cores (`-smp 4`), or UEFI refuses to boot. QEMU emulates these cores on a single thread, which can slow things down significantly.
  * Windows does not appear to be using DMA for SD card I/O.
 * If Windows does not make it far enough in its boot process, it leaves the VHD image in a bad state such that a subsequent boot attempts to enter a recovery mode. The main symptom of this is seeing nothing but a black screen at startup, rather than the Windows logo. There are two workarounds:
  1. Quit and restart QEMU. The next boot attempt will not enter recovery.
  2. Save a backup copy of the VHD, and restore it between boot attempts.
 
-## Booting Linux
+# Booting Linux
 
-The main focus of this work is supporting Windows on Pi2, but it's also possible to boot a recent version of Raspbian using the following command:  
-    `qemu-system-arm -M raspi2 -kernel raspbian-boot/kernel7.img -sd 2015-09-24-raspbian-jessie.vhd -append "rw earlyprintk loglevel=8 console=ttyAMA0,115200 dwc_otg.lpm_enable=0 root=/dev/mmcblk0p2" -serial stdio -dtb raspbian-boot/bcm2709-rpi-2-b.dtb -usbdevice mouse -usbdevice keyboard`
+The main focus of this work is supporting Windows on Pi2, but it's also possible to boot a recent version of Raspbian using a command such as:  
+    `qemu-system-arm -M raspi2 -kernel raspbian-boot/kernel7.img -sd 2015-09-24-raspbian-jessie.vhd -append "rw earlyprintk loglevel=8 console=ttyAMA0,115200 dwc_otg.lpm_enable=0 root=/dev/mmcblk0p2" -dtb raspbian-boot/bcm2709-rpi-2-b.dtb -usbdevice mouse -usbdevice keyboard -serial stdio`
 
-Note that it is necessary to comment out the contents of `/etc/ld.so.preload` to avoid executing an unimplemented SETEND instruction. There are also a large number of errors and warnings, that I haven't attempted to debug.
+Note that it is necessary to first comment out the contents of `/etc/ld.so.preload` to avoid executing an unimplemented `SETEND` instruction. There are also a large number of errors and warnings, that I haven't attempted to debug.
