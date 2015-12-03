@@ -34,9 +34,10 @@ After [enabling the debug stub using bcdedit](http://ms-iot.github.io/content/en
 * Boot times are very high (10s of minutes until the display comes up). The main culprits are:
  * It is necessary to emulate all four cores (`-smp 4`), or UEFI refuses to boot. QEMU emulates these cores on a single thread, which can slow things down significantly.
  * Windows does not appear to be using DMA for SD card I/O.
-* If Windows does not make it far enough in its boot process, it leaves the VHD image in a bad state such that a subsequent boot attempts to enter a recovery mode. The main symptom of this is seeing nothing but a black screen at startup, rather than the Windows logo. There are two workarounds:
+* If Windows does not make it far enough in its boot process, it leaves the VHD image in a bad state such that a subsequent boot attempts (but apparently fails) to enter a recovery mode. The primary symptom of this is seeing nothing but a black screen at startup, rather than the Windows logo. There are two workarounds:
  1. Quit and restart QEMU. The next boot attempt will not enter recovery.
  2. Save a backup copy of the VHD, and restore it between boot attempts.
+* On build 10556, Windows often (but not always) hits a CRITICAL_PROCESS_DIED bluescreen late in the startup process. This appears to be a timeout/race condition; one workaround (other than using a different build) is to attach a kernel debugger, which allows you to ignore the crashing svchost process and continue.
 
 # Booting Linux
 
