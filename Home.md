@@ -2,7 +2,7 @@
 
 ## Getting started: creating a bootable image
 
-1. Download and install a recent version of [Windows 10 IoT](http://ms-iot.github.io/content/en-US/Downloads.htm) for Raspberry Pi 2. (Most of my testing has used builds 10531 and 10556.)
+1. Download and install a recent version of [Windows 10 IoT](http://ms-iot.github.io/content/en-US/Downloads.htm) for Raspberry Pi 2. (Build 10586, aka the "November update" should work. I've also tested with builds 10531 and 10556.)
 1. Create a clean 8GB VHD. Make sure it's a dynamic expanding VHD, since QEMU doesn't seem to recognise the fixed format. QEMU also doesn't support VHDX out of the box, so don't use that either.
 1. Mount the VHD. Find the device ID of the mounted VHD by running:  
       `C:\Windows\System32\wbem\WMIC.exe diskdrive list brief`
