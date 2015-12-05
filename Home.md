@@ -2,7 +2,7 @@
 
 ## Getting started: creating a bootable image
 
-1. Download and install a recent version of [Windows 10 IoT](http://ms-iot.github.io/content/en-US/Downloads.htm) for Raspberry Pi 2. (Build 10586, aka the "November update" should work. I've also tested with builds 10531 and 10556.)
+1. Download and install a recent version of [Windows 10 IoT](http://ms-iot.github.io/content/en-US/Downloads.htm) for Raspberry Pi 2. (I've mostly tested with builds 10531 and 10556.)
 1. Create a clean 8GB VHD. Make sure it's a dynamic expanding VHD, since QEMU doesn't seem to recognise the fixed format. QEMU also doesn't support VHDX out of the box, so don't use that either.
 1. Mount the VHD. Find the device ID of the mounted VHD by running:  
       `C:\Windows\System32\wbem\WMIC.exe diskdrive list brief`
@@ -30,6 +30,7 @@ After [enabling the debug stub using bcdedit](http://ms-iot.github.io/content/en
 
 ## Known issues
 
+* Build 10586, aka the "November update", seems to suffer from a late crash in sihost.exe that prevents the UI from coming up. I've yet to debug this issue.
 * The USB controller emulation is incomplete and does not work with the Windows driver. Consequently, there is no keyboard / mouse / network.
 * Boot times are very high (10s of minutes until the display comes up). The main culprits are:
  * It is necessary to emulate all four cores (`-smp 4`), or UEFI refuses to boot. QEMU emulates these cores on a single thread, which can slow things down significantly.
