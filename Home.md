@@ -45,4 +45,6 @@ After [enabling the debug stub using bcdedit](http://ms-iot.github.io/content/en
 The main focus of this work is supporting Windows on Pi2, but it's also possible to boot a recent version of Raspbian using a command such as:  
     `qemu-system-arm -M raspi2 -kernel raspbian-boot/kernel7.img -sd 2015-09-24-raspbian-jessie.vhd -append "rw earlyprintk loglevel=8 console=ttyAMA0,115200 dwc_otg.lpm_enable=0 root=/dev/mmcblk0p2" -dtb raspbian-boot/bcm2709-rpi-2-b.dtb -usbdevice mouse -usbdevice keyboard -serial stdio`
 
-Note that it is necessary to first comment out the contents of `/etc/ld.so.preload` to avoid executing an unimplemented `SETEND` instruction. There are also a large number of errors and warnings, that I haven't attempted to debug.
+Note that it is necessary to first comment out the contents of `/etc/ld.so.preload` to avoid executing an unimplemented `SETEND` instruction. There are also a number of errors and warnings, that I haven't attempted to debug.
+
+Rasberry Pi 1 support is also still present, but has bit-rotted somewhat. It is possible to boot older versions of Raspbian up to `2014-09-09-wheezy`, but there is an unresolved issue with interrupt timeouts on the SD card I/O, so it takes a very long time. Newer versions fail to boot entirely due to a kernel-mode setend instruction (apparently introduced by [this commit](https://github.com/raspberrypi/linux/commit/5cbcb76ee23807632fcd5db19ebcc2d913011f17)) which qemu does not support.
