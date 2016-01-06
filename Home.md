@@ -1,4 +1,4 @@
-# Windows on QEMU HOWTO
+# Windows for Raspberry Pi 2 on QEMU HOWTO
 
 ## Getting started: creating a bootable image
 
