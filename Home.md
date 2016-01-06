@@ -15,12 +15,12 @@
 ## Booting Windows
 
 Assuming you have a VHD named `win10iot.vhd` and the UEFI image named `kernel.img`, then the minimum command line is:  
-    `qemu-system-arm -M raspi2 -smp 4 -global bcm2835_fb.pixo=0 -bios kernel.img -sd win10iot.vhd`
+    `qemu-system-arm -M raspi2 -smp 4 -global bcm2835-fb.pixo=0 -bios kernel.img -sd win10iot.vhd`
 
 Other useful parameters to qemu include:
-* `-serial stdio` to see serial output from the bootloader (very little)
-* `-d guest_errors` to see debug prints for access to unimplemented registers
-* `-global bcm2835_fb.xres=1024 -global bcm2835_fb.yres=768` to change the initial framebuffer resolution
+* `-serial stdio` to see (just a tiny bit of) serial output from the bootloader
+* `-d guest_errors,unimp` to see debug prints for access to unimplemented registers
+* `-global bcm2835-fb.xres=1024 -global bcm2835-fb.yres=768` to change the initial framebuffer resolution
 
 If you're running QEMU on Windows, don't forget to set `SDL_STDIO_REDIRECT=0` in your environment, or it will silently write to `stdout.txt` and `stderr.txt` instead of sending anything useful to the console.
 
