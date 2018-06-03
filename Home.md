@@ -1,3 +1,7 @@
+Note (June 2018): the bulk of the raspi2 emulation and Windows-related fixes were upstreamed to mainline QEMU years ago. There is no reason to be using this code unless you really care about (1) the raspi1 machine or (2) the very flaky and incomplete USB host emulation.
+
+***
+
 # Windows for Raspberry Pi 2 on QEMU HOWTO
 
 ## Getting started: creating a bootable image
